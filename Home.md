@@ -9,4 +9,8 @@ or
 ```bash
 i=0;git rev-list HEAD --all -- doc/python_api/sphinx_doc_gen.py | while read hash; do echo -n "$hash $i "; i=`expr $i + 1`; git cat-file -p $hash:doc/python_api/sphinx_doc_gen.py | dwdiff -A best -P -s123 /dev/stdin /home/nazo/Desktop/blender-debug/pypredef_gen.py 2>&1 | head -1 | sed -E 's/^.*\s\s(.*)\s.*%.*common.*$/\1/'; done | sort -n -k 3 | tail -3
 ```
-* make to use generic type syntax
+* improve type hinting for PyCharm
+    * make to use generic type syntax
+    * make to handle Noneable ("str or None") and never None ("str")
+    * handle read-only property (and write-only one?)
+    * enums? there are no way to support enums for PyCharm.
